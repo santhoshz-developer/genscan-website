@@ -86,14 +86,44 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
+    /* Prevent horizontal scroll on mobile */
+    overflow-x: hidden;
   }
   
   html {
     scroll-behavior: smooth;
+    /* Prevent horizontal scroll */
+    overflow-x: hidden;
+  }
+  
+  /* Ensure images are responsive by default */
+  img {
+    @apply max-w-full h-auto;
+  }
+  
+  /* Better touch targets for mobile */
+  button, a {
+    @apply min-h-[44px] min-w-[44px] cursor-pointer;
+  }
+  
+  /* Improve readability on small screens */
+  @media (max-width: 640px) {
+    body {
+      font-size: 14px;
+      line-height: 1.5;
+    }
   }
 }
 
 @layer utilities {
+  /* Ensure all interactive elements have pointer cursor */
+  .btn, button, [role="button"], input[type="submit"], input[type="button"] {
+    @apply cursor-pointer;
+  }
+  
+  a:not([disabled]) {
+    @apply cursor-pointer;
+  }
   .gradient-hero {
     background: var(--gradient-hero);
   }
@@ -104,5 +134,55 @@ All colors MUST be HSL.
   
   .gradient-accent {
     background: var(--gradient-accent);
+  }
+  
+  /* Responsive text utilities */
+  .text-responsive-xs {
+    @apply text-xs sm:text-sm;
+  }
+  
+  .text-responsive-sm {
+    @apply text-sm sm:text-base;
+  }
+  
+  .text-responsive-base {
+    @apply text-base sm:text-lg;
+  }
+  
+  .text-responsive-lg {
+    @apply text-lg sm:text-xl;
+  }
+  
+  .text-responsive-xl {
+    @apply text-xl sm:text-2xl;
+  }
+  
+  .text-responsive-2xl {
+    @apply text-2xl sm:text-3xl;
+  }
+  
+  .text-responsive-3xl {
+    @apply text-3xl sm:text-4xl md:text-5xl;
+  }
+  
+  .text-responsive-4xl {
+    @apply text-4xl sm:text-5xl md:text-6xl;
+  }
+  
+  /* Responsive spacing utilities */
+  .space-responsive {
+    @apply space-y-4 md:space-y-6;
+  }
+  
+  .gap-responsive {
+    @apply gap-4 md:gap-6 lg:gap-8;
+  }
+  
+  .p-responsive {
+    @apply p-4 md:p-6 lg:p-8;
+  }
+  
+  .py-responsive {
+    @apply py-8 md:py-12 lg:py-16;
   }
 }

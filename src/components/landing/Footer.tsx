@@ -25,15 +25,15 @@ const Footer = () => {
 
   return (
     <footer className="bg-primary-dark text-primary-foreground">
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+      <div className="container mx-auto px-4 py-8 md:py-12">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 mb-6 md:mb-8">
           {/* Logo & Description */}
-          <div className="space-y-4">
+          <div className="space-y-3 md:space-y-4 sm:col-span-2 lg:col-span-1">
             <div className="flex items-center gap-2">
-              <Scan className="h-8 w-8 text-accent" />
-              <span className="text-2xl font-bold">GenScan</span>
+              <Scan className="h-6 w-6 md:h-8 md:w-8 text-accent" />
+              <span className="text-xl md:text-2xl font-bold">GenScan</span>
             </div>
-            <p className="text-primary-foreground/80 leading-relaxed">
+            <p className="text-sm md:text-base text-primary-foreground/80 leading-relaxed">
               Transform documents into actionable data with AI-powered scanning. 
               Fast, accurate, and incredibly easy to use.
             </p>
@@ -41,13 +41,13 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-lg font-semibold mb-4">Quick Links</h3>
+            <h3 className="text-base md:text-lg font-semibold mb-3 md:mb-4">Quick Links</h3>
             <ul className="space-y-2">
               {quickLinks.map((link) => (
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="text-primary-foreground/80 hover:text-accent transition-colors"
+                    className="text-sm md:text-base text-primary-foreground/80 hover:text-accent transition-colors"
                   >
                     {link.label}
                   </a>
@@ -58,8 +58,8 @@ const Footer = () => {
 
           {/* Contact */}
           <div>
-            <h3 className="text-lg font-semibold mb-4">Contact Us</h3>
-            <div className="space-y-2 text-primary-foreground/80">
+            <h3 className="text-base md:text-lg font-semibold mb-3 md:mb-4">Contact Us</h3>
+            <div className="space-y-2 text-sm md:text-base text-primary-foreground/80">
               <p className="flex items-center gap-2">
                 <Mail className="h-4 w-4" />
                 support@genscan.com
@@ -71,24 +71,24 @@ const Footer = () => {
 
           {/* Social Links */}
           <div>
-            <h3 className="text-lg font-semibold mb-4">Follow Us</h3>
-            <div className="flex gap-4">
+            <h3 className="text-base md:text-lg font-semibold mb-3 md:mb-4">Follow Us</h3>
+            <div className="flex gap-3 md:gap-4">
               {socialLinks.map((social) => (
                 <a
                   key={social.label}
                   href={social.href}
                   aria-label={social.label}
-                  className="w-10 h-10 rounded-full bg-primary-foreground/10 hover:bg-accent flex items-center justify-center transition-colors"
+                  className="w-8 h-8 md:w-10 md:h-10 rounded-full bg-primary-foreground/10 hover:bg-accent flex items-center justify-center transition-colors"
                 >
-                  <social.icon className="h-5 w-5" />
+                  <social.icon className="h-4 w-4 md:h-5 md:w-5" />
                 </a>
               ))}
             </div>
           </div>
         </div>
 
-        <div className="pt-8 border-t border-primary-foreground/20 text-center text-primary-foreground/60">
-          <p>&copy; {new Date().getFullYear()} GenScan. All rights reserved.</p>
+        <div className="pt-6 md:pt-8 border-t border-primary-foreground/20 text-center text-primary-foreground/60">
+          <p className="text-sm md:text-base">&copy; {new Date().getFullYear()} GenScan. All rights reserved.</p>
         </div>
       </div>
     </footer>

@@ -56,18 +56,18 @@ const FAQ = () => {
   ];
 
   return (
-    <section id="faq" ref={ref} className="py-24">
+    <section id="faq" ref={ref} className="py-16 md:py-24">
       <div className="container mx-auto px-4 max-w-4xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="text-center space-y-4 mb-16"
+          className="text-center space-y-4 mb-12 md:mb-16"
         >
-          <h2 className="text-4xl lg:text-5xl font-bold text-foreground">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground">
             Frequently Asked <span className="text-primary">Questions</span>
           </h2>
-          <p className="text-xl text-muted-foreground">
+          <p className="text-base sm:text-lg md:text-xl text-muted-foreground px-4">
             Everything you need to know about GenScan
           </p>
         </motion.div>
@@ -87,12 +87,12 @@ const FAQ = () => {
               >
                 <AccordionItem
                   value={`item-${index}`}
-                  className="border border-border rounded-xl px-6 bg-card hover:border-primary/50 transition-colors"
+                  className="border border-border rounded-xl px-4 md:px-6 bg-card hover:border-primary/50 transition-colors"
                 >
-                  <AccordionTrigger className="text-left text-lg font-semibold text-foreground hover:text-primary">
+                  <AccordionTrigger className="text-left text-base md:text-lg font-semibold text-foreground hover:text-primary py-4">
                     {faq.question}
                   </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground leading-relaxed">
+                  <AccordionContent className="text-sm md:text-base text-muted-foreground leading-relaxed pb-4">
                     {faq.answer}
                   </AccordionContent>
                 </AccordionItem>
