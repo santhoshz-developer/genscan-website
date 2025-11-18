@@ -35,20 +35,20 @@ const Navbar = () => {
       }`}
     >
       <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center h-14 sm:h-16">
           {/* Logo */}
           <a href="#home" className="flex items-center gap-2 group">
-            <Scan className="h-8 w-8 text-primary group-hover:text-accent transition-colors" />
-            <span className="text-2xl font-bold text-foreground">GenScan</span>
+            <Scan className="h-6 w-6 sm:h-8 sm:w-8 text-primary group-hover:text-accent transition-colors" />
+            <span className="text-xl sm:text-2xl font-bold text-foreground">GenScan</span>
           </a>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-8">
+          {/* Desktop Navigation - Centered */}
+          <div className="hidden md:flex items-center gap-6 lg:gap-8 flex-1 justify-center mt-5">
             {navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                className="text-foreground hover:text-primary transition-colors font-medium"
+                className="text-sm lg:text-base text-foreground hover:text-primary transition-colors font-medium"
               >
                 {link.label}
               </a>
@@ -56,22 +56,22 @@ const Navbar = () => {
           </div>
 
           {/* CTA Button */}
-          <div className="hidden lg:block">
-            <Button className="bg-primary hover:bg-primary-dark text-primary-foreground">
+          <div className="hidden md:block">
+            <Button size={"sm"} className="bg-primary hover:bg-primary-dark text-primary-foreground text-sm lg:text-base">
               Get Started
             </Button>
           </div>
 
           {/* Mobile Menu Button */}
           <button
-            className="lg:hidden text-foreground"
+            className="md:hidden text-foreground p-2 -mr-2 hover:bg-muted rounded-lg transition-colors ml-auto"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle menu"
           >
             {isMobileMenuOpen ? (
-              <X className="h-6 w-6" />
+              <X className="h-5 w-5 sm:h-6 sm:w-6" />
             ) : (
-              <Menu className="h-6 w-6" />
+              <Menu className="h-5 w-5 sm:h-6 sm:w-6" />
             )}
           </button>
         </div>
@@ -82,22 +82,24 @@ const Navbar = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden border-t border-border"
+            className="md:hidden border-t border-border bg-background/95 backdrop-blur-md"
           >
-            <div className="py-4 space-y-4">
+            <div className="py-4 space-y-2">
               {navLinks.map((link) => (
                 <a
                   key={link.label}
                   href={link.href}
-                  className="block text-foreground hover:text-primary transition-colors font-medium py-2"
+                  className="block text-foreground hover:text-primary hover:bg-muted transition-colors font-medium py-3 px-2 rounded-lg"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   {link.label}
                 </a>
               ))}
-              <Button className="w-full bg-primary hover:bg-primary-dark text-primary-foreground">
-                Get Started
-              </Button>
+              <div className="pt-2">
+                <Button className="w-full bg-primary hover:bg-primary-dark text-primary-foreground">
+                  Get Started
+                </Button>
+              </div>
             </div>
           </motion.div>
         )}

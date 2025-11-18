@@ -18,9 +18,9 @@ const DemoVideo = () => {
   ];
 
   return (
-    <section id="demo" ref={ref} className="py-24 bg-muted/30">
+    <section id="demo" ref={ref} className="py-16 md:py-24 bg-muted/30">
       <div className="container mx-auto px-4">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <div className="grid lg:grid-cols-2 gap-8 md:gap-12 items-center">
           {/* Left side - Video */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
@@ -34,7 +34,8 @@ const DemoVideo = () => {
                   <img
                     src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&h=600&fit=crop"
                     alt="Demo Video Thumbnail"
-                    className="rounded-2xl shadow-xl w-full"
+                    className="w-full h-auto rounded-2xl shadow-xl"
+                    loading="lazy"
                   />
                   <div className="absolute inset-0 bg-primary/20 rounded-2xl group-hover:bg-primary/30 transition-colors duration-300" />
                   
@@ -79,12 +80,12 @@ const DemoVideo = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="space-y-6"
           >
-            <div className="space-y-4">
-              <h2 className="text-4xl lg:text-5xl font-bold text-foreground">
+            <div className="space-y-4 md:space-y-6">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground">
                 See GenScan <span className="text-primary">in Action</span>
               </h2>
               
-              <p className="text-lg text-muted-foreground">
+              <p className="text-base sm:text-lg text-muted-foreground">
                 Watch our comprehensive demo to discover how GenScan can transform 
                 your document management workflow. From scanning to collaboration, 
                 see it all in just 3 minutes.
@@ -101,7 +102,7 @@ const DemoVideo = () => {
                   className="flex items-start gap-3"
                 >
                   <CheckCircle className="h-6 w-6 text-accent flex-shrink-0 mt-0.5" />
-                  <span className="text-foreground">{highlight}</span>
+                  <span className="text-sm md:text-base text-foreground">{highlight}</span>
                 </motion.li>
               ))}
             </ul>

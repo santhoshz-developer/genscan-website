@@ -75,23 +75,23 @@ const Pricing = () => {
   ];
 
   return (
-    <section id="pricing" ref={ref} className="py-24 bg-muted/30">
+    <section id="pricing" ref={ref} className="py-16 md:py-24 bg-muted/30">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="text-center space-y-4 mb-16"
+          className="text-center space-y-4 mb-12 md:mb-16"
         >
-          <h2 className="text-4xl lg:text-5xl font-bold text-foreground">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground">
             Simple, <span className="text-primary">Transparent Pricing</span>
           </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto px-4">
             Choose the plan that fits your needs. No hidden fees, cancel anytime.
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-6 md:gap-8">
           {plans.map((plan, index) => (
             <motion.div
               key={plan.name}
@@ -110,9 +110,9 @@ const Pricing = () => {
               )}
 
               <div
-                className={`relative h-full bg-card border-2 rounded-2xl p-8 hover:shadow-xl transition-all duration-300 ${
+                className={`relative h-full bg-card border-2 rounded-2xl p-6 md:p-8 hover:shadow-xl transition-all duration-300 ${
                   plan.popular
-                    ? "border-accent scale-105"
+                    ? "border-accent sm:scale-105"
                     : "border-border hover:border-primary/50"
                 }`}
               >
@@ -120,22 +120,22 @@ const Pricing = () => {
                   <div className="absolute inset-0 bg-gradient-card opacity-5 rounded-2xl" />
                 )}
 
-                <div className="relative space-y-6">
+                <div className="relative space-y-4 md:space-y-6">
                   <div className="space-y-2">
-                    <h3 className="text-2xl font-bold text-foreground">
+                    <h3 className="text-xl md:text-2xl font-bold text-foreground">
                       {plan.name}
                     </h3>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-xs sm:text-sm text-muted-foreground">
                       {plan.description}
                     </p>
                   </div>
 
                   <div className="space-y-1">
                     <div className="flex items-baseline gap-2">
-                      <span className="text-4xl font-bold text-foreground">
+                      <span className="text-3xl md:text-4xl font-bold text-foreground">
                         {plan.price}
                       </span>
-                      <span className="text-muted-foreground">
+                      <span className="text-sm md:text-base text-muted-foreground">
                         {plan.period}
                       </span>
                     </div>

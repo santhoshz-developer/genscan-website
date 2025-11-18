@@ -53,35 +53,32 @@ const Reviews = () => {
   ];
 
   return (
-    <section id="reviews" ref={ref} className="py-24">
+    <section id="reviews" ref={ref} className="py-16 md:py-24">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="text-center space-y-4 mb-16"
+          className="text-center space-y-4 mb-12 md:mb-16"
         >
-          <h2 className="text-4xl lg:text-5xl font-bold text-foreground">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground">
             What Our <span className="text-primary">Users Say</span>
           </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto px-4">
             Join thousands of satisfied customers who trust GenScan
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {reviews.map((review, index) => (
             <motion.div
               key={index}
               initial={{ opacity: 0, y: 50 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className={`${
-                index % 2 === 0 ? "lg:mt-0" : "lg:mt-8"
-              }`}
             >
-              <div className="bg-card border border-border rounded-2xl p-8 h-full hover:border-primary/50 transition-all duration-300 hover:shadow-xl space-y-6">
-                <div className="flex gap-1">
+              <div className="bg-card border border-border rounded-2xl p-6 md:p-8 h-full min-h-[280px] hover:border-primary/50 transition-all duration-300 hover:shadow-xl flex flex-col">
+                <div className="flex gap-1 mb-4">
                   {[...Array(5)].map((_, i) => (
                     <Star
                       key={i}
@@ -94,19 +91,19 @@ const Reviews = () => {
                   ))}
                 </div>
 
-                <p className="text-foreground leading-relaxed">
+                <p className="text-sm md:text-base text-foreground leading-relaxed flex-1 mb-4">
                   "{review.review}"
                 </p>
 
-                <div className="flex items-center gap-4 pt-4 border-t border-border">
+                <div className="flex items-center gap-3 md:gap-4 pt-4 border-t border-border mt-auto">
                   <img
                     src={review.avatar}
                     alt={review.name}
-                    className="w-12 h-12 rounded-full"
+                    className="w-10 h-10 md:w-12 md:h-12 rounded-full"
                   />
                   <div>
-                    <p className="font-semibold text-foreground">{review.name}</p>
-                    <p className="text-sm text-muted-foreground">{review.title}</p>
+                    <p className="text-sm md:text-base font-semibold text-foreground">{review.name}</p>
+                    <p className="text-xs md:text-sm text-muted-foreground">{review.title}</p>
                   </div>
                 </div>
               </div>
