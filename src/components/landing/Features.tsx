@@ -21,7 +21,7 @@ const Features = () => {
     {
       icon: Scan,
       title: "AI-Powered Scanning",
-      description: "Advanced AI technology ensures perfect capture every time with automatic edge detection.",
+      description: "Advanced AI technology ensures optimized capture every time with automatic edge detection. Includes automatic time and location stamping for data provenance.",
     },
     {
       icon: CloudUpload,
@@ -41,28 +41,28 @@ const Features = () => {
     {
       icon: FileText,
       title: "OCR Technology",
-      description: "Extract text from any document with our state-of-the-art OCR technology.",
+      description: "Extract text from any document with our Intelligent OCR using Google ML Kit technology.",
     },
     {
       icon: Users,
-      title: "Team Collaboration",
+      title: "Easy Sharing and Segmentation",
       description: "Share and collaborate on documents with your team in real-time.",
     },
-    {
-      icon: BarChart,
-      title: "Analytics Dashboard",
-      description: "Track scanning activity and usage with comprehensive analytics and insights.",
-    },
+    // {
+    //   icon: BarChart,
+    //   title: "Analytics Dashboard",
+    //   description: "Track scanning activity and usage with comprehensive analytics and insights.",
+    // },
     {
       icon: Smartphone,
       title: "Mobile Ready",
-      description: "Scan on the go with our fully-featured mobile apps for iOS and Android.",
+      description: "Scan on the go with our fully-featured mobile apps for Android.",
     },
-    {
-      icon: Globe,
-      title: "Multi-Language",
-      description: "Support for 50+ languages with automatic language detection and translation.",
-    },
+    // {
+    //   icon: Globe,
+    //   title: "Multi-Language",
+    //   description: "Support for 50+ languages with automatic language detection and translation.",
+    // },
   ];
 
   return (

@@ -38,8 +38,15 @@ const Navbar = () => {
         <div className="flex items-center h-14 sm:h-16">
           {/* Logo */}
           <a href="#home" className="flex items-center gap-2 group">
-            <Scan className="h-6 w-6 sm:h-8 sm:w-8 text-primary group-hover:text-accent transition-colors" />
-            <span className="text-xl sm:text-2xl font-bold text-foreground">GenScan</span>
+            <img
+              src="/logo.png"
+              alt="no-logo"
+              className="h-6 w-8 sm:h-7 sm:w-10 text-primary group-hover:text-accent transition-colors"
+            />
+           
+            <span className="text-xl sm:text-2xl font-bold text-foreground">
+              GenScan
+            </span>
           </a>
 
           {/* Desktop Navigation - Centered */}
@@ -57,7 +64,10 @@ const Navbar = () => {
 
           {/* CTA Button */}
           <div className="hidden md:block">
-            <Button size={"sm"} className="bg-primary hover:bg-primary-dark text-primary-foreground text-sm lg:text-base">
+            <Button
+              size={"sm"}
+              className="bg-primary hover:bg-primary-dark text-primary-foreground text-sm lg:text-base"
+            >
               Get Started
             </Button>
           </div>

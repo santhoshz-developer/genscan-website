@@ -17,7 +17,7 @@ const Index = () => {
         <AboutUs />
         <Features />
         <DemoVideo />
-        <Reviews />
+        {/* <Reviews /> */}
         <Pricing />
         <FAQ />
       </main>
